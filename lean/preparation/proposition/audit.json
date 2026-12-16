@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "底集为空时每个拟阵的秩为零，不会意外强迫正的目标大小。",
+      "clause": "ground",
+      "conclusion": "所有拟阵都在相同的有限元素集合上考察独立性。",
+      "definitions": "用有限序数给底集编号，逐项要求底集等于整个编号集。",
+      "dependencies": "有限集重编号保留独立集及其基数，因而保留秩函数。",
+      "hypotheses": "两个以上拟阵的约定与二拟阵起始情形及原论文一致。",
+      "nonvacuity": "在两个元素上都取自由拟阵可满足大小为一的二拟阵实例。",
+      "quantifiers": "先取底集大小、拟阵个数和请求大小，再任取相应拟阵族。",
+      "scope_and_credit": "题源首段及原论文第七节的共同底集条件都得到保留。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "常值分配把全集给同一拟阵，其余所有拟阵都只收到空集。",
+      "clause": "parts",
+      "conclusion": "任一有序分拆反取每个元素所在部号便回到所量化的函数。",
+      "definitions": "函数的每个逆像给对应编号那一部，逆像互斥且并为全集。",
+      "dependencies": "若从覆盖出发，逐元素保留一个所属编号，秩单调性保证和不增。",
+      "hypotheses": "不要求函数满射，空部参与求和时其贡献为零。",
+      "nonvacuity": "两个元素可分给不同拟阵，也能分给同一拟阵。",
+      "quantifiers": "对每个底集元素到编号集的函数都检查一次阈值。",
+      "scope_and_credit": "网页的每种分拆都包括在内，不能把编号相异的拟阵随意互换。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恰有两个拟阵时乘数为一，退化成后述交定理的下界。",
+      "clause": "bound",
+      "conclusion": "下界为指定大小乘拟阵数减一，求和式在不等号较大一侧。",
+      "definitions": "每一项在相应纤维上取延展自然数秩，再转为自然数。",
+      "dependencies": "有限秩等于最大独立子集的大小，所用自然数减法在这里精确。",
+      "hypotheses": "底集有限保证每项有限，转为自然数不会把无穷错误地降为零。",
+      "nonvacuity": "取三个相同的二元自由拟阵，任一分配的秩和为二，可取大小一。",
+      "quantifiers": "对任意上述分配按全部拟阵编号求和后与同一阈值比较。",
+      "scope_and_credit": "首段按规定大小给出阈值，不能直接用一次整数除法替代比值猜想。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "请求零时空集总可用，请求超过底集时常值分配使前提失败。",
+      "clause": "size",
+      "conclusion": "见证大小必须恰好等于所求值，没有只断言非空的漏洞。",
+      "definitions": "有限集合基数取自然数，与指定的自然数直接使用等式比较。",
+      "dependencies": "任何更大公共独立集都能取指定大小的子集，并由遗传性保留独立。",
+      "hypotheses": "子集类型已限定在底集内，另有每个拟阵底集为全集的前提。",
+      "nonvacuity": "二元自由拟阵重复两次，请求二时整个底集就是见证。",
+      "quantifiers": "存在一个子集作为全部拟阵的共同见证，大小事先固定。",
+      "scope_and_credit": "保留题源对指定大小的要求，也容许用一个反例否定全称命题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一个编号若取零秩拟阵，常值分配立即排除正的请求大小。",
+      "clause": "independent",
+      "conclusion": "同一个子集在每个拟阵中都独立，正是公共独立集。",
+      "definitions": "逐一使用相应拟阵的独立谓词，没有把全体并成一个拟阵。",
+      "dependencies": "分割拟阵各块容量为一时，此条件恰好禁止同侧端点重复。",
+      "hypotheses": "除共同底集和全分拆秩下界外，未附加表示性或无环条件。",
+      "nonvacuity": "两个相同的自由拟阵上每个单元素集合均为公共独立集。",
+      "quantifiers": "对子集的存在量词内再遍历所有编号，见证不能随编号变动。",
+      "scope_and_credit": "题源首段的全称结论得以保留，反例归于后来的超图结果及复制论证。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "004e2771e3fd2e6c93df313d0d8e9c4d60818e5f8a9fd7c8f1894c2ffe8ad096",
+  "repository": "lean4human/L4H-20261216-051027-9F30-CommonMatroidIndependenceFromPartitionRankBounds",
+  "reviewer_operation": "site-review-PX2__C5Wp89uh-8ZpKKnrFc_w9PIxcvmfEsLL5ATl7c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核对有限公共底集、拟阵族指标、全部允许空部的有序分拆、秩和阈值及同一个所求集合的大小和逐项独立性。三处定义展开后对应正文首段。所选版本是猜想，后来反例只改变答案，原命题仍按正向蕴含冻结。",
+  "source_digest": "33b48aa4b85ac2cd3676e98b584e8a7df77e1c35dc4a16714ae5d3019dd069f2",
+  "target_id": "proposition"
+}
