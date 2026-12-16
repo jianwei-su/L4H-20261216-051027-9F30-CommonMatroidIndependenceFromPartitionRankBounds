@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "75e955a22f5d903244dbcf93c80dfcb0cf9d53527519915123265cc86b939645",
-      "source": {
-        "revision": "1e6ae4e0c7d10d62781306c5946c6a9453b01b57",
-        "path": "README.md",
-        "sha256": "33b48aa4b85ac2cd3676e98b584e8a7df77e1c35dc4a16714ae5d3019dd069f2",
-        "authors": [
-          "Ron Aharoni",
-          "Eli Berger"
-        ],
-        "locator": "Open Problem Garden, node 382, Conjecture",
-        "prior_credit": "Ron Aharoni and Eli Berger proposed the conjecture. The prescribed-size version in Open Problem Garden is false. The counterexample follows from Theorem 1.1 of OpenAI, Balanced counterexamples to Ryser’s conjecture at prime orders, September 2026."
-      },
       "reading": {
         "en": {
           "statement": "Let $M_1,\\ldots,M_k$ be matroids on a finite ground set $E$, with $k\\ge 2$. Given an integer $\\ell\\ge 0$, suppose every ordered partition $(X_1,\\ldots,X_k)$ of $E$ satisfies $\\sum_{i=1}^k r_{M_i}(X_i)\\ge \\ell(k-1)$. Must there be a set $X\\subseteq E$ of size $\\ell$ independent in each $M_i$?",
@@ -36,7 +23,44 @@
           "title": "从所有分拆的秩和下界推断公共独立集的存在性",
           "value": "反例说明，即使每种分拆的秩和都达到所给下界，也未必存在指定大小的公共独立集。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Size zero uses the empty independent set. With no ground elements the lower bound forces size zero. With only one matroid a positive requested size would cost zero even for an all-loop matroid, so the intended family starts at two. For two elements, one loopy and one free matroid, testing only surjective assignments would incorrectly allow size one.",
+        "correspondence": {
+          "conclusion": "One subset of precisely the required size must satisfy independence in every matroid simultaneously.",
+          "correspondence": "The inequality in Section 1.5 implies the threshold statement by taking an independent subset of the specified size. Conversely take k minus one disjoint copies and the direct sum in each coordinate. The minimum rank sum and maximum common size both add over copies. Apply the threshold with requested size equal to the original minimum rank sum to obtain the inequality without rounding. Choose a sufficiently large prime q and put k equal to q plus one. By Theorem 1.1 the hypergraph is nonempty and intersecting and its cover number is k. Take k minus one vertex-disjoint copies. Use their edges as the common finite ground set, renumbered by consecutive indices. For each of the k classes use the capacity one partition matroid grouping edges by endpoint in that class, including the copy index. Given any assignment, take the distinct class endpoints of the edges assigned to each class. These vertices cover all copies and their count equals the rank sum, which is therefore at least k times k minus one. Set the requested size to k. Common independence would give a matching, with at most one edge per copy and thus at most k minus one edges.",
+          "definitions": "A map to Fin k assigns one index to each element. Its fibers are disjoint and cover the ground. Every indexed partition arises this way. A cover with overlaps in Section 1.5 can be disjointified by assigning each element to one part containing it. Ranks cannot increase, so the minima agree.",
+          "hypotheses": "For every assignment the sum of ranks of its fibers, measured in the respective matroids, is bounded below by the requested size times k minus one in parentheses. All matroids have full ground, including indices assigned no elements.",
+          "reviewer": "site-review-PX2__C5Wp89uh-8ZpKKnrFc_w9PIxcvmfEsLL5ATl7c",
+          "scope": "Finite matroids, including loops, coloops and repeated family members. The threshold is the integer form printed in the Garden. Section 1.5 of Aharoni et al. gives the equivalent uniform inequality over all families.",
+          "source_statement": "The Garden states an implication for every family on a common ground set. Its discussion identifies the two-matroid specialization with the intersection theorem."
+        },
+        "dependencies": "Only Mathlib matroids, extended natural ranks, cardinality of finite sets and finite sums are used. Every rank is finite on this ground set. The target assumes no matching theorem.",
+        "domains": "A finite ground set of arbitrary cardinality n is identified with Fin n. The family has k indexed matroids with k at least two. The requested size is a natural number.",
+        "evidence": {
+          "audit_sha256": "5de821dd8474bbd5286bfb1758938d257a2ed84fb4c793bd71adfeed6b9c1a60",
+          "owner_pull_request": 1,
+          "proposal_sha256": "004e2771e3fd2e6c93df313d0d8e9c4d60818e5f8a9fd7c8f1894c2ffe8ad096"
+        },
+        "nonvacuity": "For two free matroids on two elements the rank sum is always two, and both elements form a common independent set. A loop matroid paired with a free matroid on the same ground has minimum rank sum zero.",
+        "preparer": "site-publication-1e6ae4e0c7d10d62781306c5946c6a9453b01b57",
+        "reviewer": "site-review-PX2__C5Wp89uh-8ZpKKnrFc_w9PIxcvmfEsLL5ATl7c",
+        "source_sha256": "33b48aa4b85ac2cd3676e98b584e8a7df77e1c35dc4a16714ae5d3019dd069f2",
+        "target_digest": "75e955a22f5d903244dbcf93c80dfcb0cf9d53527519915123265cc86b939645"
+      },
+      "source": {
+        "authors": [
+          "Ron Aharoni",
+          "Eli Berger"
+        ],
+        "locator": "Open Problem Garden, node 382, Conjecture",
+        "path": "README.md",
+        "prior_credit": "Ron Aharoni and Eli Berger proposed the conjecture. The prescribed-size version in Open Problem Garden is false. The counterexample follows from Theorem 1.1 of OpenAI, Balanced counterexamples to Ryser’s conjecture at prime orders, September 2026.",
+        "revision": "1e6ae4e0c7d10d62781306c5946c6a9453b01b57",
+        "sha256": "33b48aa4b85ac2cd3676e98b584e8a7df77e1c35dc4a16714ae5d3019dd069f2"
+      },
+      "state": "ready",
+      "target_digest": "75e955a22f5d903244dbcf93c80dfcb0cf9d53527519915123265cc86b939645"
     }
   }
 }

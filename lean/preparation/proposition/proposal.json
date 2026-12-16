@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$ M_1,\\ldots,M_k $ are matroids on $ E $",
+      "id": "ground",
+      "lean_fragment": "∀ M : Fin k → Matroid (Fin n),\n    (∀ i, (M i).E = Set.univ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every partition $ \\{X_1,\\ldots,X_k\\} $",
+      "id": "parts",
+      "lean_fragment": "∀ f : Fin n → Fin k,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ \\sum_{i=1}^k rk_{M_i}(X_i) \\ge \\ell (k-1) $",
+      "id": "bound",
+      "lean_fragment": "l * (k - 1) ≤ ∑ i : Fin k, ((M i).eRk {x | f x = i}).toNat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists $ X \\subseteq E $ with $ |X| = \\ell $",
+      "id": "size",
+      "lean_fragment": "∃ X : Set (Fin n), X.ncard = l",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "independent in every $ M_i $",
+      "id": "independent",
+      "lean_fragment": "∀ i : Fin k, (M i).Indep X",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1e6ae4e0c7d10d62781306c5946c6a9453b01b57",
+  "reading": {
+    "en": {
+      "contribution": "The counterexample shows why even a lower bound on every partition rank sum fails to guarantee the prescribed common independent set.",
+      "credit": "Ron Aharoni and Eli Berger proposed the conjecture. The prescribed-size version in Open Problem Garden is false. The counterexample follows from Theorem 1.1 of OpenAI, Balanced counterexamples to Ryser’s conjecture at prime orders, September 2026.",
+      "motivation": "Choose a sufficiently large prime q and put k equal to q plus one. By Theorem 1.1 the hypergraph is nonempty and intersecting and its cover number is k. Take k minus one vertex-disjoint copies. Use their edges as the common finite ground set, renumbered by consecutive indices. For each of the k classes use the capacity one partition matroid grouping edges by endpoint in that class, including the copy index. Given any assignment, take the distinct class endpoints of the edges assigned to each class. These vertices cover all copies and their count equals the rank sum, which is therefore at least k times k minus one. Set the requested size to k. Common independence would give a matching, with at most one edge per copy and thus at most k minus one edges.",
+      "statement": "Let $M_1,\\ldots,M_k$ be matroids on a finite ground set $E$, with $k\\ge 2$. Given an integer $\\ell\\ge 0$, suppose every ordered partition $(X_1,\\ldots,X_k)$ of $E$ satisfies $\\sum_{i=1}^k r_{M_i}(X_i)\\ge \\ell(k-1)$. Must there be a set $X\\subseteq E$ of size $\\ell$ independent in each $M_i$?",
+      "title": "Common independent sets from rank bounds for every partition"
+    },
+    "zh": {
+      "contribution": "反例说明，即使每种分拆的秩和都达到所给下界，也未必存在指定大小的公共独立集。",
+      "credit": "Ron Aharoni 和 Eli Berger 提出这一猜想。Open Problem Garden 的指定大小版本已被否证。反例可由 OpenAI 于 2026 年 9 月发表的关于 Ryser 猜想的平衡反例预印本定理 1.1 推出。",
+      "motivation": "取充分大的素数 q，令 k 为 q 加一。定理 1.1 给出非空的两两相交超图，覆盖数为 k。取 k 减一份顶点互不相交的副本，在全体边上按各部端点建立容量为一的分割拟阵。任意分拆中，将各部获分配的边在该部的不同端点收集起来，所得顶点覆盖所有副本，个数等于秩和。因此秩和至少为 k 与 k 减一的乘积。取指定大小为 k，而公共独立集在每个副本至多选一条边，合计至多 k 减一条。",
+      "statement": "设 $k\\ge 2$ 个拟阵 $M_1,\\ldots,M_k$ 有同一有限底集 $E$，且 $\\ell\\ge 0$ 为整数。若 $E$ 的每种有序分拆 $(X_1,\\ldots,X_k)$ 都满足 $\\sum_{i=1}^k r_{M_i}(X_i)\\ge \\ell(k-1)$，是否一定存在大小为 $\\ell$ 的集合 $X\\subseteq E$，使得 $X$ 在每个 $M_i$ 中都独立？",
+      "title": "从所有分拆的秩和下界推断公共独立集的存在性"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-051027-9F30-CommonMatroidIndependenceFromPartitionRankBounds",
+  "review_scope": {
+    "boundary_cases": "Size zero uses the empty independent set. With no ground elements the lower bound forces size zero. With only one matroid a positive requested size would cost zero even for an all-loop matroid, so the intended family starts at two. For two elements, one loopy and one free matroid, testing only surjective assignments would incorrectly allow size one.",
+    "correspondence": {
+      "conclusion": "One subset of precisely the required size must satisfy independence in every matroid simultaneously.",
+      "correspondence": "The inequality in Section 1.5 implies the threshold statement by taking an independent subset of the specified size. Conversely take k minus one disjoint copies and the direct sum in each coordinate. The minimum rank sum and maximum common size both add over copies. Apply the threshold with requested size equal to the original minimum rank sum to obtain the inequality without rounding. Choose a sufficiently large prime q and put k equal to q plus one. By Theorem 1.1 the hypergraph is nonempty and intersecting and its cover number is k. Take k minus one vertex-disjoint copies. Use their edges as the common finite ground set, renumbered by consecutive indices. For each of the k classes use the capacity one partition matroid grouping edges by endpoint in that class, including the copy index. Given any assignment, take the distinct class endpoints of the edges assigned to each class. These vertices cover all copies and their count equals the rank sum, which is therefore at least k times k minus one. Set the requested size to k. Common independence would give a matching, with at most one edge per copy and thus at most k minus one edges.",
+      "definitions": "A map to Fin k assigns one index to each element. Its fibers are disjoint and cover the ground. Every indexed partition arises this way. A cover with overlaps in Section 1.5 can be disjointified by assigning each element to one part containing it. Ranks cannot increase, so the minima agree.",
+      "hypotheses": "For every assignment the sum of ranks of its fibers, measured in the respective matroids, is bounded below by the requested size times k minus one in parentheses. All matroids have full ground, including indices assigned no elements.",
+      "reviewer": "site-review-PX2__C5Wp89uh-8ZpKKnrFc_w9PIxcvmfEsLL5ATl7c",
+      "scope": "Finite matroids, including loops, coloops and repeated family members. The threshold is the integer form printed in the Garden. Section 1.5 of Aharoni et al. gives the equivalent uniform inequality over all families.",
+      "source_statement": "The Garden states an implication for every family on a common ground set. Its discussion identifies the two-matroid specialization with the intersection theorem."
+    },
+    "dependencies": "Only Mathlib matroids, extended natural ranks, cardinality of finite sets and finite sums are used. Every rank is finite on this ground set. The target assumes no matching theorem.",
+    "domains": "A finite ground set of arbitrary cardinality n is identified with Fin n. The family has k indexed matroids with k at least two. The requested size is a natural number.",
+    "nonvacuity": "For two free matroids on two elements the rank sum is always two, and both elements form a common independent set. A loop matroid paired with a free matroid on the same ground has minimum rank sum zero.",
+    "preparer": "site-publication-1e6ae4e0c7d10d62781306c5946c6a9453b01b57",
+    "reviewer": "site-review-PX2__C5Wp89uh-8ZpKKnrFc_w9PIxcvmfEsLL5ATl7c",
+    "source_sha256": "33b48aa4b85ac2cd3676e98b584e8a7df77e1c35dc4a16714ae5d3019dd069f2",
+    "target_digest": "75e955a22f5d903244dbcf93c80dfcb0cf9d53527519915123265cc86b939645"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ron Aharoni",
+      "Eli Berger"
+    ],
+    "locator": "Open Problem Garden, node 382, Conjecture",
+    "path": "README.md",
+    "prior_credit": "Ron Aharoni and Eli Berger proposed the conjecture. The prescribed-size version in Open Problem Garden is false. The counterexample follows from Theorem 1.1 of OpenAI, Balanced counterexamples to Ryser’s conjecture at prime orders, September 2026.",
+    "revision": "1e6ae4e0c7d10d62781306c5946c6a9453b01b57",
+    "sha256": "33b48aa4b85ac2cd3676e98b584e8a7df77e1c35dc4a16714ae5d3019dd069f2"
+  },
+  "source_digest": "33b48aa4b85ac2cd3676e98b584e8a7df77e1c35dc4a16714ae5d3019dd069f2",
+  "sources": {
+    "README.md": {
+      "sha256": "33b48aa4b85ac2cd3676e98b584e8a7df77e1c35dc4a16714ae5d3019dd069f2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Matroid.Rank.ENat\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\ndef rankBound382 {n k : ℕ} (M : Fin k → Matroid (Fin n)) (l : ℕ) : Prop :=\n  ∀ f : Fin n → Fin k,\n    l * (k - 1) ≤ ∑ i : Fin k, ((M i).eRk {x | f x = i}).toNat\n\ndef common382 {n k : ℕ} (M : Fin k → Matroid (Fin n)) (l : ℕ) : Prop :=\n  ∃ X : Set (Fin n), X.ncard = l ∧ ∀ i : Fin k, (M i).Indep X\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k l : ℕ), 2 ≤ k → ∀ M : Fin k → Matroid (Fin n),\n    (∀ i, (M i).E = Set.univ) → rankBound382 M l → common382 M l\n",
+    "state": "preparing",
+    "target_digest": "75e955a22f5d903244dbcf93c80dfcb0cf9d53527519915123265cc86b939645"
+  },
+  "target_id": "proposition"
+}
